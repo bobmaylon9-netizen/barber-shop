@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Barbearia Prime Luxury</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#caa24d;
+  --bg:#0b0b0b;
+  --card:#151515;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins;background:var(--bg);color:#fff}
+section{max-width:1200px;margin:auto;padding:90px 20px}
+h2{text-align:center;font-size:2.6rem;margin-bottom:50px}
+h2 span{color:var(--gold)}
+
+.hero{
+  height:100vh;
+  background:linear-gradient(to bottom,rgba(0,0,0,.6),#0b0b0b),
+  url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero h1{font-size:3.5rem;letter-spacing:4px}
+.hero span{color:var(--gold)}
+.hero p{margin:20px 0;color:#ddd}
+.hero button{
+  padding:16px 45px;
+  background:var(--gold);
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.services,.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+}
+.card img,.gallery img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+.card div{padding:25px}
+.card h3{color:var(--gold)}
+.card button{
+  margin-top:15px;
+  width:100%;
+  padding:14px;
+  background:var(--gold);
+  border:none;
+  font-weight:600;
+}
+
+.price{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+  color:#ddd;
+}
+
+.form{
+  background:var(--card);
+  border-radius:20px;
+  padding:40px;
+  max-width:500px;
+  margin:auto;
+}
+.form input{
+  width:100%;
+  padding:15px;
+  margin-bottom:15px;
+  border:none;
+  border-radius:10px;
+}
+
+.whatsapp,.cart{
+  position:fixed;
+  right:20px;
+  padding:15px;
+  border-radius:50%;
+  cursor:pointer;
+}
+.whatsapp{bottom:20px;background:#25d366;font-size:26px}
+.cart{bottom:90px;background:var(--gold);color:#000;font-size:22px}
+
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal-content{
+  background:var(--card);
+  padding:30px;
+  border-radius:18px;
+  width:90%;
+  max-width:420px;
+}
+
+iframe{width:100%;height:350px;border-radius:20px;border:0}
+footer{text-align:center;padding:30px;color:#777}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <div>
+    <h1 id="brand">BARBEARIA <span>PRIME</span></h1>
+    <p>Experiência Premium • Estilo • Luxo</p>
+    <button onclick="scrollTo('services')">VER SERVIÇOS</button>
+  </div>
+</div>
+
+<section id="services">
+<h2>Serviços <span>Premium</span></h2>
+<div class="services">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a">
+    <div>
+      <h3>Corte Degradê</h3>
+      <div class="price"><span>R$ 50</span></div>
+      <button onclick="add('Corte Degradê - R$50')">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486">
+    <div>
+      <h3>Platinado</h3>
+      <div class="price"><span>R$ 120</span></div>
+      <button onclick="add('Platinado - R$120')">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1595475038784-bbe439ff41e6">
+    <div>
+      <h3>Barba Completa</h3>
+      <div class="price"><span>R$ 40</span></div>
+      <button onclick="add('Barba Completa - R$40')">Adicionar</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Galeria de <span>Cortes</span></h2>
+<div class="gallery">
+  <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438">
+  <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35">
+  <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033">
+  <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a">
+</div>
+</section>
+
+<section>
+<h2>Agende seu <span>Horário</span></h2>
+<div class="form">
+  <input id="nome" placeholder="Nome do cliente">
+  <input id="data" type="date">
+  <input id="hora" type="time">
+  <button onclick="sendWhats()">Finalizar no WhatsApp</button>
+</div>
+</section>
+
+<section>
+<h2>Onde <span>Estamos</span></h2>
+<iframe id="map"></iframe>
+</section>
+
+<div class="cart" onclick="openCart()">🛒</div>
+<div class="whatsapp" onclick="sendWhats()">💬</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Serviços Selecionados</h3>
+    <ul id="list"></ul>
+    <button onclick="sendWhats()">Enviar Pedido</button>
+    <button onclick="closeCart()">Fechar</button>
+  </div>
+</div>
+
+<footer>
+© <span id="footerBrand"></span> • Template Premium
+</footer>
+
+<script>
+const CONFIG={
+  nomeBarbearia:"Barbearia Prime",
+  whatsappLink:"https://wa.me/message/GFJ7SFMFDNSGG1",
+  enderecoMaps:"https://www.google.com/maps?q=Av+Paulista+1000+SP&output=embed"
+};
+
+document.getElementById("brand").innerHTML=CONFIG.nomeBarbearia.replace(" "," <span>")+"";
+document.getElementById("footerBrand").innerText=CONFIG.nomeBarbearia;
+document.getElementById("map").src=CONFIG.enderecoMaps;
+
+let cart=[];
+function add(item){cart.push(item);alert("Adicionado ao carrinho")}
+function openCart(){
+  modal.style.display="flex";
+  list.innerHTML="";
+  cart.forEach(i=>list.innerHTML+=`<li>${i}</li>`);
+}
+function closeCart(){modal.style.display="none"}
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+
+function sendWhats(){
+  let msg=`Olá! Quero agendar 💈%0A%0A`;
+  msg+=`Nome: ${nome.value}%0AData: ${data.value}%0AHorário: ${hora.value}%0A%0A`;
+  cart.forEach(s=>msg+=`- ${s}%0A`);
+  window.open(CONFIG.whatsappLink+"?text="+msg,"_blank");
+}
+</script>
+
+</body>
+</html>
